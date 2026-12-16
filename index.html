@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas · 圆圆</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",serif;background:#0d1b2a;color:#f3e8dc;min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 60px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,214,165,.14);border-radius:18px;padding:26px 22px;margin-bottom:22px;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.label{display:inline-block;font-size:12px;letter-spacing:3px;color:#ffd6a5;border-left:2px solid #ffd6a5;padding-left:10px;margin-bottom:14px}
+.lead{font-size:14px;line-height:1.9;color:rgba(243,232,220,.72);margin-bottom:18px;letter-spacing:.5px}
+.text p{font-size:16px;line-height:2.05;margin-bottom:15px;text-align:justify}
+.text p:last-child{margin-bottom:0}
+.hl{color:#ffd6a5}
+.sign{margin-top:22px;text-align:right;font-size:14px;letter-spacing:2px;color:rgba(243,232,220,.55);line-height:1.9}
+.sign b{display:block;font-size:20px;letter-spacing:5px;color:#ffd6a5;font-weight:400;margin-top:4px}
+.card img,.card video{width:100%;border-radius:14px;display:block;background:#000}
+.cap{text-align:center;font-size:12px;color:rgba(243,232,220,.35);margin-top:12px;letter-spacing:2px}
+
+#stage{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 40%,#1b2b3a,#0d1b2a);display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+.tilt{position:relative;width:min(80vw,300px);height:200px;transform:rotate(-7deg);cursor:pointer}
+.env{position:absolute;inset:0;background:#f3e2c9;border-radius:12px;box-shadow:0 22px 55px rgba(0,0,0,.5);overflow:hidden}
+.env::after{content:"";position:absolute;left:0;right:0;top:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:105px solid #e6cfa9;transform-origin:top;transition:transform .8s ease;z-index:4}
+.tilt.sealed .env::after{transform:rotateX(0)}
+.tilt.opened .env::after{transform:rotateX(180deg)}
+.tree{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.tree .emo{font-size:46px;line-height:1}
+.tree .mc{margin-top:8px;font-size:12px;letter-spacing:3px;color:#8a6a4a}
+.paper{position:absolute;left:50%;top:50%;width:82%;height:118%;background:linear-gradient(180deg,#fff8ec,#f3e6d2);border-radius:8px;transform:translate(-50%,-50%) translateY(42%) scale(.94);transition:transform 1s cubic-bezier(.2,.85,.2,1),opacity .6s;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;padding:20px;text-align:center}
+.tilt.drawn .paper{transform:translate(-50%,-50%) translateY(-4%) scale(1);opacity:1}
+.tilt.drawn{cursor:default}
+.paper .pt{font-size:11px;letter-spacing:5px;color:#a3825a}
+.paper .pn{font-size:26px;letter-spacing:5px;color:#7a5a34;margin:10px 0 8px}
+.paper .pm{font-size:13px;letter-spacing:2px;color:#b79a72}
+.paper .ph{font-size:44px;margin-bottom:12px}
+.paper .tip{position:absolute;bottom:16px;font-size:11px;letter-spacing:2px;color:#c2a583}
+.tilt.expanded .paper{transform:translate(-50%,-50%) scale(1.05);opacity:0;pointer-events:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div id="stage">
+  <div class="tilt sealed" id="tilt">
+    <div class="env">
+      <div class="tree">
+        <div class="emo">🎄</div>
+        <div class="mc">Merry Christmas</div>
+      </div>
+    </div>
+    <div class="paper" id="paper">
+      <div class="ph">🎄</div>
+      <div class="pt">TO</div>
+      <div class="pn">圆 圆</div>
+      <div class="pm">Merry Christmas</div>
+      <div class="tip">再点一下，展开这封信</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="card reveal">
+    <div class="text">
+      <p>圆圆，这是我第一次认认真真给你做一份网页。会的事太多了，可一想到是要给你，就总觉得再麻烦也值得。</p>
+      <p>三年级那年我们认识，我从没想过那个总被我逗笑的你，会在这么多年以后，变成我心里最舍不得的那个人。那时候的冬天好像特别长，下课铃一响我就往你那边凑，现在想想，大概从那时候起，我就已经开始习惯有你在了。</p>
+      <p>后来我们升了初中，不在一个班。作业变多，考试变密，日子一下子被塞得满满的。可只要有周末，只要能见到你，那些阴沉沉的日子就忽然有了光。</p>
+      <div class="sign">
+        一直在你身边的<br>
+        <b>GJY &amp; QXY</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <span class="label">第一棵 · 晚安</span>
+    <div class="lead">树是我挑的，光是替我亮的。你哪天睡得晚，就抬头看看它。</div>
+    <img src="tree1.jpg" alt="圣诞树">
+  </div>
+
+  <div class="card reveal">
+    <span class="label">这是我们 · 照片墙</span>
+    <div class="lead">今年我们的回忆太丰富了，丰富到一张照片墙都装不下。那些一起走过的日子，很满，也很暖。</div>
+    <img src="wall.jpg" alt="我们的照片墙">
+  </div>
+
+  <div class="card reveal">
+    <span class="label">第二棵 · 想你</span>
+    <div class="lead">这棵留给想念。想你的时候我不会说，就把它挂在这儿。</div>
+    <img src="tree2.jpg" alt="圣诞树">
+  </div>
+
+  <div class="card reveal">
+    <span class="label">最后 · 我给你做的视频</span>
+    <div class="lead">这段视频是我专门给你做的，点开看看吧。</div>
+    <video src="christmas.mp4" controls playsinline></video>
+    <div class="cap">🎄 明年、后年的圣诞，我都想提前想好要送你什么</div>
+  </div>
+
+</div>
+
+<script>
+  const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,f;
+  function init(){w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+1,s:Math.random()*.8+.25,o:Math.random()*.65+.2}))}
+  function draw(){x.clearRect(0,0,w,h);x.fillStyle='#fff';f.forEach(a=>{x.globalAlpha=a.o;x.beginPath();x.arc(a.x,a.y,a.r,0,Math.PI*2);x.fill();a.y+=a.s;a.x+=Math.sin(a.y*.01)*.35;if(a.y>h){a.y=-5;a.x=Math.random()*w}});requestAnimationFrame(draw)}
+  init();draw();addEventListener('resize',init);
+
+  const tilt=document.getElementById('tilt'),stage=document.getElementById('stage');
+  let step=0;
+  tilt.addEventListener('click',()=>{
+    if(step===0){
+      step=1;
+      tilt.classList.remove('sealed');
+      tilt.classList.add('opened','drawn');
+    }else if(step===1){
+      step=2;
+      tilt.classList.add('expanded');
+      setTimeout(()=>{
+        stage.style.opacity='0';stage.style.visibility='hidden';
+        document.querySelectorAll('.reveal').forEach((el,i)=>{
+          setTimeout(()=>el.classList.add('show'),i*220);
+        });
+      },700);
+    }
+  });
+</script>
+</body>
+</html>
